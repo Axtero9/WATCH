@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HOROLOGE | Engineering Elegance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e2e2e6",
+                        "primary": "#c6c6cc",
+                        "on-tertiary": "#2f3034",
+                        "on-error": "#690005",
+                        "on-surface": "#e0e2e8",
+                        "outline": "#909095",
+                        "surface-container": "#1c2024",
+                        "on-primary-fixed": "#1a1c20",
+                        "surface-container-lowest": "#0b0f12",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#44474d",
+                        "secondary": "#c4c6ce",
+                        "background": "#101417",
+                        "primary-fixed": "#e2e2e8",
+                        "on-tertiary-fixed": "#1a1c1f",
+                        "on-tertiary-container": "#7c7c80",
+                        "surface-dim": "#101417",
+                        "surface-container-highest": "#323539",
+                        "on-primary-container": "#7b7c82",
+                        "on-tertiary-fixed-variant": "#45474a",
+                        "on-secondary-fixed": "#191c22",
+                        "surface-container-low": "#181c20",
+                        "surface-tint": "#c6c6cc",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "inverse-on-surface": "#2d3135",
+                        "on-secondary": "#2d3037",
+                        "surface-bright": "#36393e",
+                        "tertiary": "#c6c6ca",
+                        "primary-container": "#0f1115",
+                        "outline-variant": "#45474b",
+                        "surface": "#101417",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#b6b8c0",
+                        "tertiary-container": "#0f1114",
+                        "secondary-container": "#464950",
+                        "inverse-primary": "#5d5e63",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#e0e2e8",
+                        "secondary-fixed-dim": "#c4c6ce",
+                        "tertiary-fixed-dim": "#c6c6ca",
+                        "on-background": "#e0e2e8",
+                        "surface-container-high": "#272a2e",
+                        "on-primary": "#2f3035",
+                        "surface-variant": "#323539",
+                        "on-primary-fixed-variant": "#45474b",
+                        "secondary-fixed": "#e1e2ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "spec-sm": ["JetBrains Mono"],
+                        "spec-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrolling-content-revealer {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scrolling-content-revealer.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .brushed-sweep {
+            position: relative;
+            overflow: hidden;
+        }
+        .brushed-sweep::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .brushed-sweep:hover::after {
+            transform: translateX(100%);
+        }
+        .glass-layer {
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(192, 192, 196, 0.1);
+        }
+        body::-webkit-scrollbar {
+            width: 4px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #101417;
+        }
+        body::-webkit-scrollbar-thumb {
+            background: #45474b;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary selection:text-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-outline-variant/20">
+<div class="flex justify-between items-center px-margin-desktop py-6 w-full max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg tracking-tighter text-primary dark:text-primary font-bold">
+                HOROLOGE
+            </div>
+<div class="hidden md:flex items-center gap-10 font-spec-sm text-spec-sm uppercase tracking-[0.2em]">
+<a class="text-primary border-b border-primary pb-1" href="#">Movement</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Craftsmanship</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Collection</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Heritage</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">menu</button>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">person</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section with Interactive 3D -->
+<header class="relative h-[2560px] w-full">
+<div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- Video Background -->
+        <video class="absolute inset-0 w-full h-full object-cover opacity-60 z-0" autoplay loop muted playsinline>
+            <source src="Watch_parts_assemble_in_air_202607081547.mp4" type="video/mp4">
+        </video>
+        <!-- Dark Overlay Gradient for text contrast -->
+        <div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/50 opacity-80 pointer-events-none z-10"></div>
+
+        <!-- Hero Text Overlay -->
+        <div class="relative z-20 w-full h-full flex items-center justify-center">
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-6">
+                <div class="transition-all duration-700" id="hero-text">
+                    <span class="font-spec-sm text-spec-sm text-primary tracking-[0.4em] uppercase mb-4 block">Manifesto of Precision</span>
+                    <h1 class="font-display-lg text-[64px] md:text-[120px] leading-[0.9] text-primary mb-8 tracking-tighter">CALIBRE<br/>H-01</h1>
+                </div>
+            </div>
+        </div>
+<!-- Scroll-Revealed Text Blocks -->
+<div class="absolute left-margin-desktop top-1/2 -translate-y-1/2 w-80 scrolling-content-revealer" id="revealer-1">
+<div class="glass-layer p-8">
+<span class="font-spec-sm text-primary mb-2 block">01 / MECHANISM</span>
+<h3 class="font-headline-lg text-headline-lg mb-4">Escapement Precision</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">The silicium escapement operates at 36,000 vibrations per hour, ensuring chronometric stability across gravity-defying orientations.</p>
+</div>
+</div>
+<div class="absolute right-margin-desktop bottom-24 w-80 scrolling-content-revealer" id="revealer-2">
+<div class="glass-layer p-8">
+<span class="font-spec-sm text-primary mb-2 block">02 / ENDURANCE</span>
+<h3 class="font-headline-lg text-headline-lg mb-4">Mainspring Reserve</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Dual barrels configured in series provide a constant 80-hour power reserve, maintaining torque even at the end of the wind cycle.</p>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 bottom-12 scrolling-content-revealer text-center w-full max-w-xl" id="revealer-3">
+<span class="font-spec-sm text-primary mb-2 block">03 / ARTISTRY</span>
+<h3 class="font-headline-lg text-headline-lg mb-4">Hand-Finished Bridges</h3>
+<p class="text-on-surface-variant text-sm px-12">Every angle is hand-chamfered by master artisans, revealing the depth of the 184 individual components through a sapphire lens.</p>
+</div>
+</div>
+</header>
+<!-- The Calibre Section (Technical Details) -->
+<section class="relative py-32 bg-background z-20 border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end mb-20">
+<div class="lg:col-span-7">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-8">THE CALIBRE ARCHITECTURE</h2>
+<p class="text-on-surface-variant max-w-2xl text-lg">Our engineering philosophy demands that every component serves a structural purpose. The H-01 movement is an exercise in reduction, stripping away the superfluous to reveal the raw mechanical beauty of horological physics.</p>
+</div>
+<div class="lg:col-span-5 flex justify-end">
+<div class="font-spec-sm text-primary/50 flex gap-12">
+<div class="text-right">
+<span class="block text-primary">COMPONENTS</span>
+<span class="text-2xl font-medium">184</span>
+</div>
+<div class="text-right">
+<span class="block text-primary">JEWELS</span>
+<span class="text-2xl font-medium">32</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid of Specs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="col-span-2 glass-layer p-10 h-80 flex flex-col justify-between">
+<div>
+<span class="font-spec-sm text-primary block mb-2">MICRO-ARCHITECTURE</span>
+<h4 class="text-2xl">Bridges &amp; Plates</h4>
+</div>
+<div class="flex justify-between items-end">
+<p class="text-on-surface-variant max-w-xs text-sm">Machined from Grade 5 titanium, the bridges are sandblasted and then chamfered to a mirror finish.</p>
+<span class="material-symbols-outlined text-4xl font-extralight opacity-30">settings_suggest</span>
+</div>
+</div>
+<div class="col-span-1 glass-layer p-10 h-80 flex flex-col justify-between">
+<span class="font-spec-sm text-primary block mb-2">OSCILLATION</span>
+<div>
+<h4 class="text-2xl mb-4">5Hz Frequency</h4>
+<p class="text-on-surface-variant text-sm">High-beat precision for maximum stability.</p>
+</div>
+</div>
+<div class="col-span-1 glass-layer p-10 h-80 flex flex-col justify-between border-primary/20">
+<span class="font-spec-sm text-primary block mb-2">SPECIFICATIONS</span>
+<div class="space-y-3 font-spec-md text-spec-md">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant uppercase">Diameter</span>
+<span class="text-primary">32.00 mm</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant uppercase">Thickness</span>
+<span class="text-primary">5.40 mm</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant uppercase">Accuracy</span>
+<span class="text-primary">-2/+2 s/d</span>
+</div>
+</div>
+</div>
+<div class="col-span-2 relative h-80 overflow-hidden glass-layer group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A macro photography shot of a watch movement gear system, extreme high density of details, metallic textures, dark luxury lighting with technical blue accents, sharp focus on the gear teeth and jewels." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMmJ3eArRGiZEnTsSkOlWN-ROvMdVw5Q8yC67TZNNXmlgQOzWhSHAdBGdr7eyZu7sNNO4-4X0BJug7jovZY2yByWXbA2SczV0NJcLjdspIbJQgwiqUq5cruKFfDwKFuyO8RsnlGbkBQa3zUZ8eGmK9W71NDXqEG6YrR_TfHlPTo13Ppyr8_NQLfSuZZNjNP2b6aOa0Gd0TbgtvJFKR54yGrMfn8xm4oLTTpRRQj4avm_hFwUeXFzLa46rqoeqmvXAwEQxLzWn7cOeW')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+<div class="absolute bottom-8 left-8">
+<h4 class="text-2xl text-primary">Micro-Lube System</h4>
+<p class="text-on-surface-variant text-sm">Advanced synthetic lubricant for lifetime durability.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mastery Section -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic close-up of a master watchmaker's hands using a fine tool on a tiny watch bridge under a microscope. The setting is a minimalist workshop with brushed steel surfaces and soft, focused lighting. The mood is one of intense concentration and extreme technical precision." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfzPHael9-8bkr6YUOw4ogXKl6OfhaOk60Qv_NoGethYSGJUDQURvLJFGB1yUFqNE8dXW5DIRVy59qQmHqT3PRg8lJpNHciI_E8hdpegKAvGRneaAVaNXzVedjXRbnDXCrfspp_rN9TXlRZPqLyS9sFoq2_tJWYze9ZREQ6gIhYUmmBVt7ZBFmUtkG-O9-ZQThLCwM0Fq_C4hCgH2RHxgevfCSC6v4OE8sGNOuzehE6Sh5m4hbqaEzGU2dN_IUc_QVyetZ0I_NvHYs')"></div>
+<div class="absolute -bottom-10 -right-10 w-48 h-48 glass-layer flex items-center justify-center rounded-full text-center p-4">
+<span class="font-spec-sm text-xs leading-tight tracking-widest text-primary">HAND-FINISHED IN<br/>LA CHAUX-DE-FONDS</span>
+</div>
+</div>
+<div>
+<span class="font-spec-sm text-primary tracking-[0.4em] uppercase mb-6 block">The Artisan's Touch</span>
+<h2 class="font-display-lg text-5xl mb-10 leading-tight">THE HUMAN ELEMENT OF MACHINE</h2>
+<p class="text-on-surface-variant mb-8 text-lg leading-relaxed">While our components are born from state-of-the-art CNC machining, their soul is granted by the artisan. Each bridge is 'anglé' by hand using gentian wood, creating a reflection that no machine can replicate.</p>
+<div class="grid grid-cols-2 gap-8 mb-12">
+<div class="border-l border-primary/30 pl-6">
+<h5 class="font-spec-md text-primary mb-2">Polissage</h5>
+<p class="text-sm text-on-surface-variant">Black polish finishes that turn light into deep shadow.</p>
+</div>
+<div class="border-l border-primary/30 pl-6">
+<h5 class="font-spec-md text-primary mb-2">Perlage</h5>
+<p class="text-sm text-on-surface-variant">Overlapping circular graining for hidden interior plates.</p>
+</div>
+</div>
+<button class="brushed-sweep bg-primary text-background font-spec-md py-4 px-10 uppercase tracking-widest active:scale-95 transition-transform">
+                    Discover Mastery
+                </button>
+</div>
+</div>
+</section>
+<!-- The Collection Section -->
+<section class="py-32 bg-background border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="font-spec-sm text-primary tracking-[0.4em] uppercase mb-4 block">Current Selection</span>
+<h2 class="font-headline-lg text-headline-lg">THE COLLECTION</h2>
+</div>
+<a class="font-spec-sm text-primary border-b border-primary/30 pb-1 hover:border-primary transition-all" href="#">View All Pieces</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Watch Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A luxury watch with a skeletonized dial showing complex gears, titanium case, and a dark leather strap. Shot against a dark, textured background with sharp architectural lighting, emphasizing metallic finishes and depth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXtTRRiIMb1F4IYlAYc-EYnx2f08iO1XkEg38pdkg61cnsthVXEr5ylzuLfK2uFgxKUJQVqx7KYW6i5n8TlzqvMkyPF3Ix_7C2Wjx1Wt7711T9dX4RJzTOWNBEmd1wf9BVrIyi7S22PKjSZt6YVIGx7hP1cQTKcdgh_sjikPP5-cPz5E1PVmqHzwgzjItkPRKszY6LlIAM9MdOAt-zKKs0Ju_TBRvOb3x4gJpOKSN0utfPo9rf5qwUr4S-Nk2Ttt7rSaNiU_8pACUP')"></div>
+<div class="absolute top-4 right-4 h-3 w-3 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.5)]"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-background/60 backdrop-blur-md">
+<span class="font-spec-sm text-[10px] text-primary uppercase">Limited Edition 1/50</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-lg text-lg mb-1">MONOLITH T-01</h4>
+<span class="font-spec-sm text-on-surface-variant text-xs uppercase">Grade 5 Titanium / Skeleton</span>
+</div>
+<span class="font-spec-md text-primary">$42,500</span>
+</div>
+</div>
+<!-- Watch Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A minimalist luxury watch with a deep obsidian black dial and brushed steel hands. The case is faceted like a diamond, reflecting narrow beams of light. Minimalist and sleek technical design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnR570HFUPMg_oc4n8QZ8AHnfhNO1voBIffyesi9-QXJKFZ41czwk7RsVPeFoQXEq3d03kLY6H8kL6oSvI6ejO7SM-CmFYevLXUTtkokz7nPaIlU8i2rOIRXzm-gDEumKvn0UiooYL1_8tvH8-pLs57RT7HgMrrjk0m_E0gr_rFnHxL9caxoMYPr3MdHIyojX9l4nwAq3ADJ2jJFjVIWdOlZQY5SI-Yt8mo0Y-zX0k7vYjE73htcaQVbaDAy-ZBb6D8Zz_hy-rMyxz')"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-background/60 backdrop-blur-md">
+<span class="font-spec-sm text-[10px] text-primary uppercase">Standard Issue</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-lg text-lg mb-1">OBSIDIAN CHRONO</h4>
+<span class="font-spec-sm text-on-surface-variant text-xs uppercase">Steel / DLC Coating</span>
+</div>
+<span class="font-spec-md text-primary">$28,900</span>
+</div>
+</div>
+<!-- Watch Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A close-up of a rose gold luxury watch with complex complications shown in circular sub-dials. The watch has a transparent sapphire case that reveals the interior movement from all angles. High luxury aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSfhvhtXOa51aU-ZlvwSRjixvGZL4eRFS6HGUyVDJk9akiqH0ul0uEUy9kWgnoOhFHC1B8jYOecKmHcIN7pVMyWqzR2qFOMgMZtOwQfVQ7oVR1HsEghfu9TOonxWOzYdxl4dMahYTUbSS3Qt-pmpC1aTTCwI2zuyOMivoLddFa96b_P1iekL6PcGTdvpmSDgQFrdaOdms8dhf5lHbr1iUteTDnQqRSFyq9-P87E2HrpXR2mPVF5IRodJZyW6YhVkei3W8Z7x0XUgrj')"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 bg-background/60 backdrop-blur-md">
+<span class="font-spec-sm text-[10px] text-primary uppercase">Piece Unique</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-lg text-lg mb-1">AURUM COMPLICATION</h4>
+<span class="font-spec-sm text-on-surface-variant text-xs uppercase">18K Rose Gold / Tourbillon</span>
+</div>
+<span class="font-spec-md text-primary">$155,000</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-20 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="space-y-6">
+<div class="font-headline-lg text-headline-lg text-primary opacity-50 font-bold">HOROLOGE</div>
+<p class="font-spec-sm text-xs text-on-surface-variant leading-loose max-w-xs">PRESERVING THE ART OF MECHANICAL TIMEKEEPING THROUGH RIGOROUS ENGINEERING AND UNCOMPROMISING ARTISTRY.</p>
+</div>
+<div class="space-y-4">
+<h6 class="font-spec-sm text-primary uppercase tracking-widest text-[10px]">Contact</h6>
+<ul class="font-spec-sm text-xs text-on-surface-variant space-y-2">
+<li class="hover:text-primary cursor-pointer transition-colors">BOUTIQUES</li>
+<li class="hover:text-primary cursor-pointer transition-colors">PRIVATE VIEWING</li>
+<li class="hover:text-primary cursor-pointer transition-colors">PRESS INQUIRIES</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-spec-sm text-primary uppercase tracking-widest text-[10px]">Service</h6>
+<ul class="font-spec-sm text-xs text-on-surface-variant space-y-2">
+<li class="hover:text-primary cursor-pointer transition-colors">TECHNICAL MANUALS</li>
+<li class="hover:text-primary cursor-pointer transition-colors">AUTHENTICATION</li>
+<li class="hover:text-primary cursor-pointer transition-colors">SERVICING</li>
+</ul>
+</div>
+<div class="space-y-4">
+<h6 class="font-spec-sm text-primary uppercase tracking-widest text-[10px]">Legal</h6>
+<ul class="font-spec-sm text-xs text-on-surface-variant space-y-2">
+<li class="hover:text-primary cursor-pointer transition-colors">PRIVACY POLICY</li>
+<li class="hover:text-primary cursor-pointer transition-colors">TERMS OF SALE</li>
+<li class="hover:text-primary cursor-pointer transition-colors">COOKIE SETTINGS</li>
+</ul>
+</div>
+</div>
+<div class="mt-20 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center border-t border-outline-variant/5 pt-10">
+<span class="font-spec-sm text-[10px] text-on-surface-variant tracking-widest mb-4 md:mb-0">© 2024 HOROLOGE MANUFACTURE. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-8 font-spec-sm text-[10px] text-on-surface-variant uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-primary transition-colors" href="#">Youtube</a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll interaction for the 3D watch reveal and text blocks
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (window.innerHeight * 1.5);
+            const heroText = document.getElementById('hero-text');
+            const rev1 = document.getElementById('revealer-1');
+            const rev2 = document.getElementById('revealer-2');
+            const rev3 = document.getElementById('revealer-3');
+
+            // Fade out hero text as we scroll
+            if (scrollPercent > 0.1) {
+                heroText.style.opacity = Math.max(0, 1 - (scrollPercent - 0.1) * 3);
+                heroText.style.transform = `translateY(${(scrollPercent - 0.1) * -100}px)`;
+            } else {
+                heroText.style.opacity = 1;
+                heroText.style.transform = `translateY(0)`;
+            }
+
+            // Reveal checkpoints
+            if (scrollPercent > 0.4) rev1.classList.add('active'); else rev1.classList.remove('active');
+            if (scrollPercent > 0.8) rev2.classList.add('active'); else rev2.classList.remove('active');
+            if (scrollPercent > 1.2) rev3.classList.add('active'); else rev3.classList.remove('active');
+        });
+
+        // Initialize micro-interactions
+        document.querySelectorAll('.glass-layer').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                el.style.setProperty('--mouse-x', `${x}px`);
+                el.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>
